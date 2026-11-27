@@ -1,0 +1,16 @@
+{
+  "currency": "USD",
+  "example": true,
+  "per": "1M tokens",
+  "notice": "EXAMPLE VALUES ONLY. These numbers were not checked against any provider price list on any date. They exist to show the file format and to drive the synthetic test data. Replace every price with the one you pay before you trust a cost figure.",
+  "models": {
+    "gpt-4o-mini": { "input": 0.15, "output": 0.6, "note": "example value" },
+    "gpt-4o": { "input": 2.5, "output": 10, "note": "example value" },
+    "claude-3-5-haiku": { "input": 0.8, "output": 4, "note": "example value" },
+    "gemini-2.0-flash": { "input": 0.1, "output": 0.4, "note": "example value" }
+  },
+  "aliases": {
+    "chatgpt-4o-latest": "gpt-4o",
+    "claude-haiku": "claude-3-5-haiku"
+  }
+}

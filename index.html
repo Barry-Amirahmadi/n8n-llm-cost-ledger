@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Drop the execution data of an n8n instance and see LLM token usage and cost per workflow, per client and per model. Runs entirely in your browser.">
+<title>n8n LLM Cost Ledger</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/report.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>n8n LLM Cost Ledger</h1>
+    <p class="lead">See what each workflow and each client cost in LLM tokens, from the execution data n8n already stores. It reads what n8n recorded, it does not call any model, and it does not stop anything: it is a meter, not a brake.</p>
+    <p class="privacy" id="privacy"><strong>Your files stay in this browser tab.</strong> This page has no server and sends nothing anywhere. Its Content-Security-Policy only lets it load its own files, so even a bug could not post your data out.</p>
+    <noscript><p class="error">This page needs JavaScript to read your files.</p></noscript>
+  </header>
+
+  <section class="panel" id="step-load" aria-labelledby="h-load">
+    <h2 id="h-load">1. Load executions</h2>
+    <p>Save them from your n8n instance with <code>GET /api/v1/executions?includeData=true</code> (the JSON array, or the whole <code>{"data": [...]}</code> reply, several files are fine). Or use the command line tool in this repository, which does the paging for you.</p>
+    <div class="row">
+      <label for="exec-files">Executions JSON files</label>
+      <input type="file" id="exec-files" accept=".json,application/json" multiple>
+    </div>
+    <div class="row">
+      <label for="wf-file">Workflows JSON file (optional, from <code>GET /api/v1/workflows</code>)</label>
+      <input type="file" id="wf-file" accept=".json,application/json">
+    </div>
+    <p class="muted small">The workflows file gives names, tags and node lists. Without it the page uses what each execution carries, and an execution that was too large to include cannot be recognised as an LLM run.</p>
+    <div class="row buttons">
+      <button type="button" id="load-sample">Load the synthetic sample (2,000 executions)</button>
+      <button type="button" id="clear-all" class="secondary">Clear everything</button>
+    </div>
+    <p class="muted small">The sample is synthetic data made by a seeded generator. It is not from any real n8n instance, and the sample prices are example values.</p>
+    <p id="load-status" role="status" aria-live="polite"></p>
+    <ul id="file-list" class="filelist"></ul>
+  </section>
+
+  <section class="panel" id="step-prices" aria-labelledby="h-prices">
+    <h2 id="h-prices">2. Prices</h2>
+    <p class="notice" id="price-notice"></p>
+    <div class="tablewrap">
+      <table class="data" id="price-table">
+        <thead><tr><th scope="col">Model name</th><th scope="col" class="num">Input price per 1M tokens</th><th scope="col" class="num">Output price per 1M tokens</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+        <tbody id="price-rows"></tbody>
+      </table>
+    </div>
+    <div class="row buttons">
+      <button type="button" id="add-price" class="secondary">Add a model</button>
+      <button type="button" id="reset-prices" class="secondary">Reset to the example prices</button>
+      <button type="button" id="download-prices" class="secondary">Download prices.json</button>
+    </div>
+    <div class="row">
+      <label for="prices-file">Load a prices.json file</label>
+      <input type="file" id="prices-file" accept=".json,application/json">
+    </div>
+    <div class="row check">
+      <input type="checkbox" id="prices-checked">
+      <label for="prices-checked">I checked these prices against my provider's price list. Stop calling them examples.</label>
+    </div>
+    <p class="muted small">A model with no price is shown as unpriced: its tokens are counted and its cost is left out, never counted as zero. A model name matches exactly, or after its date suffix is removed (<code>gpt-4o-mini-2024-07-18</code> matches <code>gpt-4o-mini</code>), or through an alias in the price file. Never by prefix.</p>
+    <p id="price-status" role="status" aria-live="polite" class="muted small"></p>
+  </section>
+
+  <section class="panel" id="step-clients" aria-labelledby="h-clients">
+    <h2 id="h-clients">3. Clients and period</h2>
+    <div class="grid2">
+      <div class="row">
+        <label for="tag-prefix">Workflow tag prefix that names the client</label>
+        <input type="text" id="tag-prefix" value="client:" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="default-client">Client for workflows with no rule</label>
+        <input type="text" id="default-client" value="untagged" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="since">From (included, UTC)</label>
+        <input type="date" id="since">
+      </div>
+      <div class="row">
+        <label for="until">Until (not included, UTC)</label>
+        <input type="date" id="until">
+      </div>
+    </div>
+    <div class="row">
+      <label for="client-map">Optional mapping JSON: <code>{"workflowId": {"abc123": "Client A"}, "workflowName": {...}, "tag": {...}}</code></label>
+      <textarea id="client-map" rows="3" spellcheck="false" autocomplete="off"></textarea>
+    </div>
+    <p class="muted small">A workflow named by the mapping wins, then a tag. A sub-workflow with no rule of its own takes the client of the execution that called it. A workflow with tags for two different clients is shown as "ambiguous" rather than guessed.</p>
+    <p id="map-status" role="status" aria-live="polite" class="error"></p>
+  </section>
+
+  <section id="results" hidden aria-labelledby="h-results">
+    <h2 id="h-results">Ledger</h2>
+    <p id="result-line" class="muted"></p>
+    <div class="row buttons" id="export-buttons">
+      <button type="button" class="secondary" data-export="executions">Download executions CSV</button>
+      <button type="button" class="secondary" data-export="byClient">Download by-client CSV</button>
+      <button type="button" class="secondary" data-export="byWorkflow">Download by-workflow CSV</button>
+      <button type="button" class="secondary" data-export="byModel">Download by-model CSV</button>
+      <button type="button" class="secondary" data-export="json">Download ledger JSON</button>
+      <button type="button" class="secondary" data-export="html">Download report HTML</button>
+    </div>
+    <div id="report"></div>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

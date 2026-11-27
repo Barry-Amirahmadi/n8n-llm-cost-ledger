@@ -1,0 +1,36 @@
+:root {
+  --bg: #fafaf7; --surface: #ffffff; --text: #1c1f23; --muted: #5a626b; --border: #d9dce0;
+  --accent: #1f5fbf; --accent-text: #ffffff; --warn-bg: #fff4e0; --warn-text: #7a4300; --est-bg: #eef3fb; --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a; --surface: #1c2024; --text: #e8eaed; --muted: #a3abb4; --border: #3a4046;
+    --accent: #7fb0ff; --accent-text: #0e1114; --warn-bg: #3a2c12; --warn-text: #f0c88a; --est-bg: #1b2433;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 8px; }
+h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.hidden { display: none; }
+.notices { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 16px 8px; margin: 16px 0; }
+.notices h3 { margin: 10px 0 4px; }
+.notices ul { margin: 4px 0; padding-left: 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 16px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
+.card.est { background: var(--est-bg); }
+.card.warn { border-color: var(--warn-text); }
+.card-label { font-size: 0.8rem; color: var(--muted); }
+.card-value { font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
+.card-sub { font-size: 0.78rem; color: var(--muted); }
+.tablewrap { position: relative; overflow-x: auto; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+table.data { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+table.data th, table.data td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+table.data thead th { background: var(--bg); font-weight: 600; white-space: nowrap; }
+table.data .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.data th[scope="row"] { font-weight: 500; }
+.footer-note { margin-top: 24px; }

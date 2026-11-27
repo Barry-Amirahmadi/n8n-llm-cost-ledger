@@ -1,0 +1,32 @@
+header { margin-bottom: 8px; }
+.lead { font-size: 1.05rem; max-width: 70ch; }
+.privacy { background: var(--est-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; max-width: 70ch; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 16px 16px; margin: 16px 0; }
+.panel.dragging { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.panel h2 { margin-top: 14px; }
+.row { margin: 10px 0; }
+.row label { display: block; font-weight: 600; margin-bottom: 4px; }
+.row.check { display: flex; gap: 8px; align-items: flex-start; }
+.row.check label { font-weight: 400; margin: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; }
+input[type="text"], input[type="number"], input[type="date"], textarea {
+  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; width: 100%; min-width: 0;
+}
+textarea { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; }
+input[type="file"] { max-width: 100%; }
+table.data input[type="text"], table.data input[type="number"] { padding: 4px 6px; }
+table.data td.num input { text-align: right; min-width: 7em; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text); border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+button.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.notice { background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius); padding: 8px 12px; }
+.error { color: var(--warn-text); }
+.filelist { padding-left: 20px; margin: 4px 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; }
+@media (max-width: 600px) {
+  main { padding: 16px 16px 48px; }
+  .card-value { font-size: 1.15rem; }
+}

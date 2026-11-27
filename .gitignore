@@ -1,0 +1,6 @@
+_tmp/
+tests/results/
+n8n-ledger-out/
+OUTREACH.md
+LINKEDIN.md
+node_modules/

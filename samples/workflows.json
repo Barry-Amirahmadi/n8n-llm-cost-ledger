@@ -1,0 +1,485 @@
+{
+ "data": [
+  {
+   "id": "GkQYk3gwepAthVJT",
+   "name": "Lead qualifier",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [
+    {
+     "id": "xn4Wnq3gz5EwqQ8x",
+     "name": "client:Alder Dental",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "node-webhook",
+     "name": "Webhook",
+     "type": "n8n-nodes-base.webhook",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-ai-agent",
+     "name": "AI Agent",
+     "type": "@n8n/n8n-nodes-langchain.agent",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-openai-chat-model",
+     "name": "OpenAI Chat Model",
+     "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "model": {
+       "__rl": true,
+       "value": "gpt-4o-mini",
+       "mode": "list"
+      }
+     }
+    },
+    {
+     "id": "node-call-shared-summariser",
+     "name": "Call shared summariser",
+     "type": "n8n-nodes-base.executeWorkflow",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  },
+  {
+   "id": "jfU7Qqb8Cdw5GbMX",
+   "name": "Support triage",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [
+    {
+     "id": "xn4Wnq3gz5EwqQ8x",
+     "name": "client:Alder Dental",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    },
+    {
+     "id": "IlMrR66lvwpR4e5x",
+     "name": "team:support",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "node-webhook",
+     "name": "Webhook",
+     "type": "n8n-nodes-base.webhook",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-ai-agent",
+     "name": "AI Agent",
+     "type": "@n8n/n8n-nodes-langchain.agent",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-anthropic-chat-model",
+     "name": "Anthropic Chat Model",
+     "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "model": {
+       "__rl": true,
+       "value": "claude-3-5-haiku-20241022",
+       "mode": "list"
+      }
+     }
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  },
+  {
+   "id": "mb0YgkL4U5ELQl2N",
+   "name": "Invoice summariser",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [
+    {
+     "id": "oeMtYv66VJEzYYV4",
+     "name": "client:Birch Logistics",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "node-schedule-trigger",
+     "name": "Schedule Trigger",
+     "type": "n8n-nodes-base.scheduleTrigger",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-message-a-model",
+     "name": "Message a model",
+     "type": "@n8n/n8n-nodes-langchain.openAi",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "resource": "text",
+      "operation": "response",
+      "modelId": {
+       "__rl": true,
+       "value": "gpt-4o-mini",
+       "mode": "list"
+      }
+     }
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  },
+  {
+   "id": "LYuQmassvyp45TOX",
+   "name": "Email drafter",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [
+    {
+     "id": "oeMtYv66VJEzYYV4",
+     "name": "client:Birch Logistics",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "node-schedule-trigger",
+     "name": "Schedule Trigger",
+     "type": "n8n-nodes-base.scheduleTrigger",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-ai-agent",
+     "name": "AI Agent",
+     "type": "@n8n/n8n-nodes-langchain.agent",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-openai-chat-model",
+     "name": "OpenAI Chat Model",
+     "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "model": {
+       "__rl": true,
+       "value": "gpt-4o",
+       "mode": "list"
+      }
+     }
+    },
+    {
+     "id": "node-groq-chat-model",
+     "name": "Groq Chat Model",
+     "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "model": "llama-3.1-8b-instant"
+     }
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  },
+  {
+   "id": "HXLANFOZu4xMmi3W",
+   "name": "Listing writer",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [
+    {
+     "id": "ei8aVxFHHztgsEKx",
+     "name": "client:Cedar Realty",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "node-webhook",
+     "name": "Webhook",
+     "type": "n8n-nodes-base.webhook",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-ai-agent",
+     "name": "AI Agent",
+     "type": "@n8n/n8n-nodes-langchain.agent",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-google-gemini-chat-model",
+     "name": "Google Gemini Chat Model",
+     "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "modelName": "models/gemini-2.0-flash"
+     }
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  },
+  {
+   "id": "0tPCa4ojWZefgIFn",
+   "name": "Report builder",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [
+    {
+     "id": "ei8aVxFHHztgsEKx",
+     "name": "client:Cedar Realty",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "node-schedule-trigger",
+     "name": "Schedule Trigger",
+     "type": "n8n-nodes-base.scheduleTrigger",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-ai-agent",
+     "name": "AI Agent",
+     "type": "@n8n/n8n-nodes-langchain.agent",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-openai-chat-model",
+     "name": "OpenAI Chat Model",
+     "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "model": {
+       "__rl": true,
+       "value": "gpt-4o-mini",
+       "mode": "list"
+      }
+     }
+    },
+    {
+     "id": "node-call-shared-summariser",
+     "name": "Call shared summariser",
+     "type": "n8n-nodes-base.executeWorkflow",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  },
+  {
+   "id": "QEs3BojaRRFKeToY",
+   "name": "Shared summariser",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [],
+   "nodes": [
+    {
+     "id": "node-execute-workflow-trigger",
+     "name": "Execute Workflow Trigger",
+     "type": "n8n-nodes-base.executeWorkflowTrigger",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-ai-agent",
+     "name": "AI Agent",
+     "type": "@n8n/n8n-nodes-langchain.agent",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-openai-chat-model",
+     "name": "OpenAI Chat Model",
+     "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "model": {
+       "__rl": true,
+       "value": "gpt-4o-mini",
+       "mode": "list"
+      }
+     }
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  },
+  {
+   "id": "v141BHBYnlei1e6Q",
+   "name": "Nightly sync",
+   "active": true,
+   "createdAt": "2026-09-11T00:00:00.000Z",
+   "updatedAt": "2026-09-29T00:00:00.000Z",
+   "tags": [
+    {
+     "id": "mmOGjCBbUIVtRiDl",
+     "name": "ops",
+     "createdAt": "2026-09-11T00:00:00.000Z",
+     "updatedAt": "2026-09-11T00:00:00.000Z"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "node-schedule-trigger",
+     "name": "Schedule Trigger",
+     "type": "n8n-nodes-base.scheduleTrigger",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    },
+    {
+     "id": "node-http-request",
+     "name": "HTTP Request",
+     "type": "n8n-nodes-base.httpRequest",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {
+      "method": "GET"
+     }
+    },
+    {
+     "id": "node-code",
+     "name": "Code",
+     "type": "n8n-nodes-base.code",
+     "typeVersion": 1,
+     "position": [
+      0,
+      0
+     ],
+     "parameters": {}
+    }
+   ],
+   "connections": {},
+   "settings": {}
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "n8n-llm-cost-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Per-workflow and per-client LLM token and cost ledger from n8n execution data. No dependencies, no LLM calls, no server.",
+  "engines": { "node": ">=22" },
+  "bin": { "n8n-llm-ledger": "bin/n8n-llm-ledger.mjs" },
+  "scripts": {
+    "samples": "node tools/make_executions.mjs",
+    "test": "node --test tests/ledger.test.mjs tests/cli.test.mjs",
+    "test:browser": "node tests/browser.test.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}

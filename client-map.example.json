@@ -1,0 +1,7 @@
+{
+  "tagPrefix": "client:",
+  "defaultClient": "untagged",
+  "workflowName": { "Weekly report": "Client B" },
+  "workflowId": { "REPLACE_WITH_A_WORKFLOW_ID": "Client C" },
+  "tag": { "customer-a": "Client A" }
+}
